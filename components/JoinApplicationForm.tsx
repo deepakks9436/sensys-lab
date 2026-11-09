@@ -5,10 +5,11 @@ import { FormEvent, useState } from "react";
 const positions = [
   "Ph.D. Researcher",
   "M.Sc. Researcher",
-  "M.Eng. Student",
+  "M.Eng. (Master of Engineering)",
   "Postdoctoral Fellow",
   "Undergraduate Researcher",
   "Internship",
+  "Volunteer",
   "Research Engineer / Technical Staff",
   "Project Manager / Research Operations",
   "Other",

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title:
       "Join SenSys Lab | Research Opportunities at the University of Manitoba",
     description:
-      "Expressions of interest for graduate, postdoctoral, undergraduate, technical, and research opportunities in intelligent sensory systems.",
+      "Expressions of interest for graduate, postdoctoral, undergraduate, technical, and research opportunities in intelligent sensing for one health.",
     url: "https://sensys.ca/join",
     type: "website",
     images: [
@@ -2562,10 +2562,8 @@ export default function JoinPage() {
                 <p className="mt-7 max-w-lg text-base leading-8 text-[var(--foreground-soft)]">
 
                   Submit one concise application for Ph.D., M.Sc., M.Eng.,
-
-                  postdoctoral, internship, undergraduate research, research
-
-                  engineering, project-management, or technical opportunities.
+postdoctoral, internship, undergraduate research, volunteer,
+research engineering, project-management, or technical opportunities.
 
                 </p>
 
