@@ -301,16 +301,13 @@ export default async function StudentResearchPage({
       id;
 
   /*
-   * Students must never use this page
-   * to inspect another researcher's
-   * research record.
+   * Authorize before reading researcher data.
+   * Managers may view all records; students may view only their own.
+   * Lab managers and general members have no individual research access.
    */
-  if (
-    role === "student" &&
-    !isOwnProfile
-  ) {
+  if (!canManage && !isOwnProfile) {
     redirect(
-      context.studentId
+      role === "student" && context.studentId
         ? `/hub/students/${context.studentId}`
         : "/hub"
     );
