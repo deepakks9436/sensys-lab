@@ -36,19 +36,17 @@ export default async function EditStudentPage({
   const { data: profile } =
     await supabase
       .from("profiles")
-      .select("role")
+      .select("role, is_active")
       .eq("id", user.id)
       .single();
 
+  // Restrict research-plan editing to active research administrators.
   if (
     !profile ||
-    !["admin", "manager"].includes(
-      profile.role
-    )
+    profile.is_active !== true ||
+    !["admin", "research_manager"].includes(profile.role)
   ) {
-    redirect(
-      `/hub/students/${id}`
-    );
+    redirect("/hub");
   }
 
   const { data: student } =
