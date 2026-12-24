@@ -13,6 +13,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 
 import Reveal from "../../components/Reveal";
+import { phdResearchers, mscResearchers, type GraduateResearcher } from "../../data/researchers";
 
 
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   },
 
 description:
-  "Meet the SenSys Lab research team at the University of Manitoba, led by Dr. Sanket Goel, advancing intelligent sensing for One Health across microsystems, diagnostics, microfluidics, biointegrated technologies, and translational engineering.",
+  "Meet the SenSys Lab research team at the University of Manitoba, led by Dr. Sanket Goel, advancing intelligent sensing for One Health and resilience across microsystems, diagnostics, microfluidics, biointegrated technologies, and translational engineering.",
 
   alternates: {
 
@@ -70,49 +71,13 @@ description:
     title: "People | SenSys Lab | University of Manitoba",
 
     description:
-  "Meet the researchers advancing intelligent sensing for One Health at SenSys Lab.",
+  "Meet the researchers advancing intelligent sensing for One Health and resilience at SenSys Lab.",
 
     images: ["/opengraph-image.png"],
 
   },
 
 };
-
-
-
-const incomingPhD = [
-
-  "Swarna Deb",
-
-  "Fortune Ogbonna",
-
-  "Arunabh Bezbaruah",
-
-  "Nitish Reddy",
-
-  "Savan Siddharth Ithagani",
-
-];
-
-
-
-const incomingMSc = [
-
-  "Ayomide Adeyemi",
-
-  "Pritam Bol",
-
-  "Edna Atisu",
-
-  "Arman Kashyap",
-
-  "Aditya Varshney",
-
-  "Ajay Singh",
-
-  "Sivatharshan Sivashanmugamoorthy",
-
-];
 
 
 
@@ -245,6 +210,26 @@ function getInitials(name: string) {
 }
 
 
+
+function GraduateResearcherCard({ person }: { person: GraduateResearcher }) {
+  return (
+    <Link href={`/people/${person.slug}`} className="group block h-full overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition hover:-translate-y-1 hover:border-[var(--um-blue)] hover:shadow-[var(--shadow-soft)]">
+      <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[var(--surface-muted)]">
+        {person.image ? (
+          <Image src={person.image} alt={person.name} fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
+        ) : (
+          <span aria-hidden="true" className="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--um-blue)]/20 bg-[var(--surface)] text-3xl font-semibold text-[var(--um-blue)]">{getInitials(person.name)}</span>
+        )}
+      </div>
+      <div className="p-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--um-blue)]">{person.program} Researcher</p>
+        <h4 className="mt-3 text-xl font-semibold">{person.name}</h4>
+        <p className="mt-3 text-sm leading-6 text-[var(--foreground-soft)]">{person.focus}</p>
+        <p className="mt-5 text-xs font-semibold text-[var(--um-blue)]">View profile →</p>
+      </div>
+    </Link>
+  );
+}
 
 export default function PeoplePage() {
 
@@ -492,7 +477,7 @@ export default function PeoplePage() {
 
                 href: "/people/parvathy-nair",
 
-                image: "/people/parvathy-nair.jpg",
+                image: "/people/parvathy-nair-new.webp",
 
                 text:
 
@@ -586,230 +571,30 @@ export default function PeoplePage() {
 
       {/* ===================================================== */}
 
-      {/* INCOMING */}
-
-      {/* ===================================================== */}
-
-
-
-      <section
-
-        id="incoming"
-
-        className="bg-[var(--surface-soft)] px-5 py-16 md:px-16 md:py-24"
-
-      >
-
+      {/* GRADUATE RESEARCHERS */}
+      <section id="graduate-researchers" className="scroll-mt-24 bg-[var(--surface-soft)] px-5 py-16 md:px-16 md:py-24">
         <div className="mx-auto max-w-7xl">
-
           <Reveal>
-
-            <div className="grid gap-6 lg:grid-cols-[0.62fr_1.38fr]">
-
-              <div>
-
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--um-blue)]">
-
-                  Incoming Researchers
-
-                </p>
-
-
-
-                <p className="mt-3 text-sm text-[var(--foreground-muted)]">
-
-                  January 2027
-
-                </p>
-
-              </div>
-
-
-
-              <div>
-
-                <h2 className="text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
-
-                  The next generation of
-
-                  <br />
-
-                  Team SenSys.
-
-                </h2>
-
-
-
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-[var(--foreground-soft)] md:text-base">
-
-                  Five PhD and seven MSc researchers are expected to join
-
-                  the laboratory in January 2027.
-
-                </p>
-
-              </div>
-
-            </div>
-
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--um-blue)]">Graduate Researchers</p>
+            <h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">PhD and MSc researchers.</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-[var(--foreground-soft)]">Meet our graduate researchers and explore their academic backgrounds and interests.</p>
           </Reveal>
-
-
-
-          {/* PHD */}
-
-
-
-          <div className="mt-12 border-b border-[var(--border)] pb-4">
-
-            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--um-gold)]">
-
-              PhD · 05
-
-            </p>
-
-
-
-            <h3 className="mt-2 text-2xl font-semibold">
-
-              Incoming PhD Researchers
-
-            </h3>
-
-          </div>
-
-
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-
-            {incomingPhD.map((name, index) => (
-
-              <Reveal
-
-                key={name}
-
-                delay={index * 45}
-
-              >
-
-                <article className="group relative h-full overflow-hidden border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:-translate-y-1 hover:border-[var(--um-blue)] hover:shadow-[var(--shadow-soft)]">
-
-                  <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--um-blue)]" />
-
-
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-soft)] text-sm font-semibold text-[var(--um-blue)]">
-
-                    {getInitials(name)}
-
-                  </div>
-
-
-
-                  <h4 className="mt-6 text-lg font-semibold leading-snug">
-
-                    {name}
-
-                  </h4>
-
-
-
-                  <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--um-blue)]">
-
-                    Incoming PhD Researcher
-
-                  </p>
-
-                </article>
-
-              </Reveal>
-
+          <h3 className="mt-12 border-b border-[var(--border)] pb-4 text-2xl font-semibold">PhD Researchers</h3>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {phdResearchers.map((person, index) => (
+              <Reveal key={person.slug} delay={index * 55}><GraduateResearcherCard person={person} /></Reveal>
             ))}
-
           </div>
-
-
-
-          {/* MSC */}
-
-
-
-          <div className="mt-14 border-b border-[var(--border)] pb-4">
-
-            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--um-sky)]">
-
-              MSc · 07
-
-            </p>
-
-
-
-            <h3 className="mt-2 text-2xl font-semibold">
-
-              Incoming MSc Researchers
-
-            </h3>
-
-          </div>
-
-
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-
-            {incomingMSc.map((name, index) => (
-
-              <Reveal
-
-                key={name}
-
-                delay={index * 40}
-
-              >
-
-                <article className="group relative h-full overflow-hidden border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:-translate-y-1 hover:border-[var(--um-sky)] hover:shadow-[var(--shadow-soft)]">
-
-                  <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--um-sky)]" />
-
-
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-soft)] text-sm font-semibold text-[var(--um-blue)]">
-
-                    {getInitials(name)}
-
-                  </div>
-
-
-
-                  <h4 className="mt-6 text-lg font-semibold leading-snug">
-
-                    {name}
-
-                  </h4>
-
-
-
-                  <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--um-blue)]">
-
-                    Incoming MSc Researcher
-
-                  </p>
-
-                </article>
-
-              </Reveal>
-
+          <h3 className="mt-14 border-b border-[var(--border)] pb-4 text-2xl font-semibold">MSc Researchers</h3>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {mscResearchers.map((person, index) => (
+              <Reveal key={person.slug} delay={index * 55}><GraduateResearcherCard person={person} /></Reveal>
             ))}
-
           </div>
-
         </div>
-
       </section>
 
-
-
       {/* ===================================================== */}
-
       {/* HOW WE WORK */}
 
       {/* ===================================================== */}
@@ -1024,7 +809,7 @@ export default function PeoplePage() {
 
                     href="/join"
 
-                    className="rounded-full bg-[#2A1710] px-6 py-3.5 text-sm font-semibold text-white"
+                    className="inline-flex items-center justify-center rounded-full bg-[#2A1710] px-6 py-3.5 text-sm font-semibold !text-white transition hover:bg-[#44291F] hover:!text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A1710]"
 
                   >
 

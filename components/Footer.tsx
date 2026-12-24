@@ -42,7 +42,7 @@ export default function Footer() {
 
                   <Image
 
-                    src="/brand/sensys-mark.svg"
+                    src="/brand/sensys-mark.webp"
 
                     alt=""
 
@@ -78,7 +78,7 @@ export default function Footer() {
 
                   <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/45">
 
-                    Intelligent Sensing for One Health
+                    Intelligent Sensing for One Health and Resilience
 
                   </p>
 
@@ -492,13 +492,13 @@ export default function Footer() {
 
               <a
 
-                href="mailto:sensysinnovation\@gmail.com"
+                href="mailto:sensysinnovation@gmail.com"
 
                 className="block break-all transition hover:text-white"
 
               >
 
-                sensysinnovation\@gmail.com
+                sensysinnovation@gmail.com
 
               </a>
 

@@ -55,10 +55,10 @@ const heroThemes = [
   },
   {
     number: "05",
-    label: "Prosperity",
-    kicker: "Translation · Innovation · Deployment",
+    label: "Resilience",
+    kicker: "Adaptive · Reliable · Field-Ready Sensing",
     description:
-      "Turning sensing science into scalable technologies that strengthen communities, industries, and future innovation ecosystems.",
+      "Engineering reliable, adaptive, and intelligent sensing systems that operate in challenging environments, strengthen critical monitoring, and support resilient communities.",
     image: "/research/graphene/ctni-microfluidic-sensor.jpg",
     imageTitle: "Translational Microsystems",
     imageCategory: "Technology Translation",
@@ -183,24 +183,27 @@ export default function DynamicHero() {
         {/* =================================================== */}
 
         <div className="relative z-20">
-          {/* EYEBROW */}
-
-          <div className="flex items-center gap-4">
-            <span className="h-[2px] w-10 bg-[var(--um-gold)]" />
-
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.34em]"
-              style={{ color: "var(--um-blue)" }}
-            >
-              Intelligent Sensing for One Health
-            </p>
+          {/* Unified brand tagline: One Health & Resilience are equally prominent */}
+          <div className="max-w-[600px]">
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-9 shrink-0 bg-[var(--um-gold)]" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.27em] text-[var(--um-blue)] sm:text-xs">
+                Intelligent Sensing for
+              </p>
+            </div>
+            <div className="mt-2.5 pl-12">
+              <p className="inline-block text-xl font-semibold leading-tight tracking-[-0.035em] text-[var(--um-blue)] sm:text-2xl md:text-[27px]">
+                One Health <span className="font-medium text-[var(--foreground-muted)]">&amp;</span> Resilience
+              </p>
+              <div aria-hidden="true" className="mt-2 h-[3px] w-[min(100%,300px)] rounded-full bg-gradient-to-r from-[var(--um-blue)] via-[var(--um-gold)] to-[#008D78]" />
+            </div>
           </div>
 
           {/* ================================================= */}
           {/* DYNAMIC HEADLINE */}
           {/* ================================================= */}
 
-          <h1 className="mt-8 flex max-w-4xl flex-col gap-[0.15em] text-6xl font-semibold leading-[0.88] tracking-[-0.065em] sm:text-7xl md:text-[80px] lg:text-[86px] xl:text-[92px]">
+          <h1 className="mt-7 flex max-w-4xl flex-col gap-[0.15em] text-6xl font-semibold leading-[0.88] tracking-[-0.065em] sm:text-7xl md:text-[80px] lg:text-[86px] xl:text-[92px]">
             {headlineWords.map((word, index) => {
               const active = index === highlightIndex;
               const isReimagining = index === 2;
@@ -391,7 +394,7 @@ export default function DynamicHero() {
 
           <div className="pointer-events-none absolute -right-8 top-[54px] h-[300px] w-[300px] opacity-[0.07] xl:h-[330px] xl:w-[330px]">
             <Image
-              src="/brand/sensys-mark.svg"
+              src="/brand/sensys-mark.webp"
               alt=""
               fill
               className="object-contain"

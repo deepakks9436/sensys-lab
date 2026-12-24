@@ -784,7 +784,7 @@ export default function Navbar() {
 
                 <Image
 
-                  src="/brand/sensys-mark.svg"
+                  src="/brand/sensys-mark.webp"
 
                   alt=""
 
