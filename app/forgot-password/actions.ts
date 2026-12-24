@@ -1,82 +1,34 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-
 import { createClient } from "../../lib/supabase/server";
 
-function buildOrigin(
-  host: string | null,
-  forwardedProto: string | null
-) {
-  if (!host) {
-    return "http://localhost:3000";
-  }
-
-  const protocol =
-    forwardedProto ||
-    (host.includes("localhost")
-      ? "http"
-      : "https");
-
-  return `${protocol}://${host}`;
-}
-
-export async function requestPasswordReset(
-  formData: FormData
-) {
-  const email = String(
-    formData.get("email") ?? ""
-  )
-    .trim()
-    .toLowerCase();
+export async function requestPasswordReset(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
 
   if (!email) {
-    redirect(
-      "/forgot-password?error=Please%20enter%20your%20email%20address."
-    );
+    redirect("/forgot-password?error=Please%20enter%20your%20email%20address.");
   }
 
-  const requestHeaders =
-    await headers();
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://sensys.ca")
+    .trim()
+    .replace(/\/$/, "");
 
-  const host =
-    requestHeaders.get("host");
+  if (!siteUrl.startsWith("https://")) {
+    throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTPS URL.");
+  }
 
-  const forwardedProto =
-    requestHeaders.get(
-      "x-forwarded-proto"
-    );
+  const supabase = await createClient();
+  // The recovery email template must use /auth/confirm with type=recovery.
+  // The canonical redirectTo is included for Supabase allowlist validation.
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${siteUrl}/reset-password`,
+  });
 
-  const origin =
-    buildOrigin(
-      host,
-      forwardedProto
-    );
-
-  const supabase =
-    await createClient();
-
-  const { error } =
-    await supabase.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: `${origin}/auth/callback?next=/reset-password`,
-      }
-    );
-
-  /*
-   * Avoid revealing whether an account
-   * exists for a particular email.
-   */
+  // Do not reveal whether an account exists for this email.
   if (error) {
-    console.error(
-      "Password reset request error:",
-      error.message
-    );
+    console.error("Password reset request error:", error.message);
   }
 
-  redirect(
-    "/forgot-password?sent=1"
-  );
+  redirect("/forgot-password?sent=1");
 }

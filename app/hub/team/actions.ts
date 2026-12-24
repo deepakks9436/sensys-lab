@@ -1,10 +1,6 @@
 "use server";
 
 import {
-  headers,
-} from "next/headers";
-
-import {
   revalidatePath,
 } from "next/cache";
 
@@ -53,39 +49,13 @@ function optionalText(
   return text || null;
 }
 
-function buildOrigin(
-  host: string | null,
-  forwardedProto: string | null
-) {
-  if (!host) {
-    return "http://localhost:3000";
+function getSiteUrl() {
+  const value = process.env.NEXT_PUBLIC_SITE_URL || "https://sensys.ca";
+  const normalized = value.trim().replace(/\/$/, "");
+  if (!normalized.startsWith("https://")) {
+    throw new Error("NEXT_PUBLIC_SITE_URL must be a valid HTTPS URL.");
   }
-
-  const protocol =
-    forwardedProto ||
-    (
-      host.includes(
-        "localhost"
-      )
-        ? "http"
-        : "https"
-    );
-
-  return `${protocol}://${host}`;
-}
-
-async function getOrigin() {
-  const requestHeaders =
-    await headers();
-
-  return buildOrigin(
-    requestHeaders.get(
-      "host"
-    ),
-    requestHeaders.get(
-      "x-forwarded-proto"
-    )
-  );
+  return normalized;
 }
 
 async function audit(
@@ -268,8 +238,7 @@ export async function inviteTeamMember(
     }
   }
 
-  const origin =
-    await getOrigin();
+  const siteUrl = getSiteUrl();
 
   const {
     data: inviteData,
@@ -293,7 +262,7 @@ export async function inviteTeamMember(
            * useful as the intended post-verification destination.
            */
           redirectTo:
-            `${origin}/reset-password?mode=invite`,
+            `${siteUrl}/reset-password?mode=invite`,
         }
       );
 
