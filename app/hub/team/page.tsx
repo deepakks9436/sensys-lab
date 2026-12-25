@@ -28,6 +28,8 @@ import {
 
 } from "./actions";
 
+import ResendActivationButton from "../../../components/hub/ResendActivationButton";
+
 
 
 const roles: HubRole[] = [
@@ -949,6 +951,12 @@ export default async function TeamAccessPage({
                         </button>
 
                       </form>
+
+                        {profile.is_active && !profile.onboarding_complete && (
+                          <div className="mt-3">
+                            <ResendActivationButton userId={profile.id} />
+                         </div>
+                        )}
 
                     </div>
 
