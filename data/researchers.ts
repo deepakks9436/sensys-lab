@@ -92,7 +92,7 @@ export const graduateResearchers: GraduateResearcher[] = [
     name: "Aditya Varshney",
     slug: "aditya-varshney",
     program: "MSc",
-    image: null,
+    image: "/people/aditya-varshney.webp",
     focus: "Flexible wearable sensors, hydrogel–MXene electronics and microfabrication.",
     education: [
       "B.E., Electronics and Communication Engineering (Minor in Semiconductor Fabrication) — BITS Pilani, Hyderabad Campus",
